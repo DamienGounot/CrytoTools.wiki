@@ -8,13 +8,12 @@ MultiProtect is a python script that you can use to cipher and sign data to send
 * A random Kc and IV are generated each time you want to cipher a new document.
 
 For each recipient(s):
-* The SHA256 of the recipient is compute.
-* Kc and IV are cipher with the public key of the recipient.
-
+* The SHA256 of the recipient's public key is compute.
+* Kc and IV are cipher with the recipient's public key.
 Then:
 
 * The whole data is hashed using SHA256.
-* Next, hash is encrypt using private key of sender (signature).
+* After, hash is encrypt using private key of sender (signature).
 * Signature is added at the end of the data.
 * Write it to output file.
 
@@ -27,9 +26,10 @@ _0x00 || SHA256(kpub-1) || RSA_kpub-1(Kc || IV) || ... || 0x00 || SHA256(kpub-N)
 * Signature is extracted from input file.
 * Decrypt of signature, using sender's public key.
 * SHA256 of whole data is compute.
+* SHA256 of the recipient's public key is compute.
 * Compare expected hash with actual hash.
 * If hashs are matching then continue.
-* SHA256 of the recipient's public key is compute.
+
 
 For each _0x00_ block :
 
