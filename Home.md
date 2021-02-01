@@ -10,6 +10,7 @@ MultiProtect is a python script that you can use to cipher and sign data to send
 For each recipient(s):
 * The SHA256 of the recipient's public key is compute.
 * Kc and IV are cipher with the recipient's public key.
+
 Then:
 
 * The whole data is hashed using SHA256.
